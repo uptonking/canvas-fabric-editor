@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(pnpm dev)",
+      "Bash(timeout 10:*)",
+      "Bash(pkill:*)",
+      "Bash(npx tsc:*)",
+      "Bash(timeout 15 pnpm dev:*)",
+      "Bash(pnpm build)",
+      "Bash(npx eslint:*)"
+    ]
+  }
+}

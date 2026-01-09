@@ -64,14 +64,15 @@ class ResizePlugin implements IPluginTempl {
   // 渲染控制条具体位置
   renderBars() {
     const viewportTransform = this.canvas.viewportTransform;
-    const [scaleX, , , scaleY, offsetX, offsetY] = viewportTransform || [];
-    const workspace = this.getWorkspase() as Required<fabric.Rect>;
-    const wsWidth = workspace.width * scaleX;
-    const wsHeight = workspace.height * scaleY;
-    const wsLeft = workspace.left * scaleX;
-    const wsTop = workspace.top * scaleY;
-    const { bWidth, bHeight, bPadding } = this.barOpts;
     if (!viewportTransform) return;
+    const workspace = this.getWorkspase();
+    if (!workspace) return;
+    const [scaleX, , , scaleY, offsetX, offsetY] = viewportTransform;
+    const wsWidth = workspace.width! * scaleX;
+    const wsHeight = workspace.height! * scaleY;
+    const wsLeft = workspace.left! * scaleX;
+    const wsTop = workspace.top! * scaleY;
+    const { bWidth, bHeight, bPadding } = this.barOpts;
     // 左控制条
     const leftBar = this._getBarFromType('left');
     leftBar.style.left = `${offsetX + wsLeft - bHeight - bPadding}px`;
