@@ -125,8 +125,14 @@ class HistoryPlugin implements IPluginTempl {
   }
 
   hookImportAfter() {
-    this.clear();
-    this.historyUpdate();
+    // Clear stack without saving state (avoid serialization during import)
+    this.stack = [];
+    this.currentIndex = 0;
+    // Delay saveState to next tick to ensure all objects are properly initialized
+    setTimeout(() => {
+      this.saveState();
+      this.historyUpdate();
+    }, 0);
     return Promise.resolve();
   }
 

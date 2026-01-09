@@ -1,7 +1,7 @@
 import { fabric } from 'fabric';
 import { SelectMode } from '../eventType';
 import type { IEditor, IPluginTempl } from '@kuaitu/core';
-import i18n from "@/language";
+// import i18n from "@/language";
 
 type IPlugin = Pick<FlipPlugin, 'flip'>;
 
@@ -34,12 +34,12 @@ export default class FlipPlugin implements IPluginTempl {
           hotkey: '❯',
           subitems: [
             {
-              text: i18n.global.t('flip.x'),
+              text: 'Flip X', // i18n.global.t('flip.x'),
               hotkey: '|',
               onclick: () => this.flip('X'),
             },
             {
-              text: i18n.global.t('flip.y'),
+              text: 'Flip Y', // i18n.global.t('flip.y'),
               hotkey: '-',
               onclick: () => this.flip('Y'),
             },

@@ -45,6 +45,7 @@ class WorkspacePlugin implements IPluginTempl {
   resizeObserver!: ResizeObserver;
   option: any;
   zoomRatio: number;
+  private isDestroyed = false;
   constructor(public canvas: fabric.Canvas, public editor: IEditor) {
     this.workspace = null;
     this.init({
@@ -93,6 +94,7 @@ class WorkspacePlugin implements IPluginTempl {
 
   // 初始化背景
   _initBackground() {
+    if (!this.canvas || !this.workspaceEl) return;
     this.canvas.backgroundImage = '';
     this.canvas.setWidth(this.workspaceEl.offsetWidth);
     this.canvas.setHeight(this.workspaceEl.offsetHeight);
@@ -160,6 +162,7 @@ class WorkspacePlugin implements IPluginTempl {
     this.workspace = this.canvas
       .getObjects()
       .find((item) => item.id === 'workspace') as fabric.Rect;
+    if (!this.workspace) return;
     this.workspace.set('width', width);
     this.workspace.set('height', height);
     this.editor.emit('sizeChange', this.workspace.width, this.workspace.height);
@@ -168,6 +171,16 @@ class WorkspacePlugin implements IPluginTempl {
 
   setZoomAuto(scale: number, cb?: (left?: number, top?: number) => void) {
     const { workspaceEl } = this;
+    if (!workspaceEl || !this.canvas) return;
+
+    // Check if canvas element still exists (not disposed)
+    try {
+      const canvasElement = this.canvas.getElement();
+      if (!canvasElement) return;
+    } catch (e) {
+      return;
+    }
+
     const width = workspaceEl.offsetWidth;
     const height = workspaceEl.offsetHeight;
     this.canvas.setWidth(width);
@@ -187,7 +200,9 @@ class WorkspacePlugin implements IPluginTempl {
   }
 
   _getScale() {
-    return fabric.util.findScaleToFit(this.getWorkspase(), {
+    const workspace = this.getWorkspase();
+    if (!workspace) return 1;
+    return fabric.util.findScaleToFit(workspace, {
       width: this.workspaceEl.offsetWidth,
       height: this.workspaceEl.offsetHeight,
     });
@@ -214,6 +229,7 @@ class WorkspacePlugin implements IPluginTempl {
 
   // 自动缩放
   auto() {
+    if (this.isDestroyed) return;
     const scale = this._getScale();
     this.setZoomAuto(scale * this.zoomRatio);
   }
@@ -244,6 +260,7 @@ class WorkspacePlugin implements IPluginTempl {
   }
 
   destroy() {
+    this.isDestroyed = true;
     this.resizeObserver.disconnect();
     this.canvas.off();
     console.log('pluginDestroy');
