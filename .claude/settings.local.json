@@ -8,7 +8,19 @@
       "Bash(npx tsc:*)",
       "Bash(timeout 15 pnpm dev:*)",
       "Bash(pnpm build)",
-      "Bash(npx eslint:*)"
+      "Bash(npx eslint:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(ls:*)",
+      "Bash(for i in 3 4 5 6 7 8 9 10)",
+      "Bash(do)",
+      "Bash(echo:*)",
+      "Bash(if:*)",
+      "Bash(then)",
+      "Bash(else)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(pnpm install:*)"
     ]
   }
 }

@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { fabric } from 'fabric';
 import { useEditorContext } from '@kuaitu/react';
 import { IMAGE_FILTERS, CANVAS_SIZES } from '../data/templates';
+import { ReplaceImageButton } from './ReplaceImageButton';
+import { CropImageButton } from './CropImageButton';
+import { ClipImageButton } from './ClipImageButton';
 
 const PRESET_COLORS = [
   '#ffffff',
@@ -591,6 +594,18 @@ export function RightSidebar() {
                 {f.name}
               </button>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Image Manipulation */}
+      {isImage && (
+        <div className="panel-section">
+          <div className="panel-section-title">Image Tools</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <ReplaceImageButton />
+            <CropImageButton />
+            <ClipImageButton />
           </div>
         </div>
       )}
